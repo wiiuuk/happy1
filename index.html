@@ -106,6 +106,8 @@ h2{font-weight:400;font-size:11px;letter-spacing:3px;line-height:1.8;text-transf
 .video-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:25px auto}
 .vd{width:100%;aspect-ratio:9/16;object-fit:cover;border:3px solid var(--cream);border-radius:14px;background:#000;box-shadow:0 8px 20px #24070a70,0 0 24px #ffb3c640;transition:transform .3s}
 .vd:hover{transform:scale(1.04)}
+.vd-wide{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border:3px solid var(--cream);border-radius:14px;background:#000;margin:14px 0;box-shadow:0 8px 20px #24070a70,0 0 24px #ffb3c640}
+.vd-solo{display:block;width:min(240px,65%);margin:18px auto}
 .end{font-family:var(--display);font-size:30px;font-style:italic;line-height:1.3;margin:45px 0 20px}
 .heart{color:#e9c3a0;font-size:24px;margin-top:10px;cursor:pointer;display:inline-block;user-select:none}
 .tl{position:relative;text-align:left;margin:10px 0 30px;padding-left:34px}
@@ -173,7 +175,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
 <svg class="football"><use href="#ball"/></svg>
 <h1>OUR<br><i>FIRST YEAR</i></h1>
 <div class="subtitle">Une histoire, deux cœurs.</div>
-<div class="cover-frame"><img src="media/photo1.jpg" alt="Notre souvenir"><div class="cover-date">19 · 12 · 25</div></div>
+<div class="cover-frame"><img src="media/Photo6.jpeg" alt="Notre souvenir"><div class="cover-date">19 · 12 · 25</div></div>
 <div class="cover-title">POUR JAGIYA</div>
 <div class="cover-small">Happy anniversary</div>
 </div>
@@ -234,9 +236,9 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
 
   Un an que tu es officiellement mon copain, mais en vrai, je pense que dans mon cœur, notre histoire a commencé bien avant.
 
-  Ça a commencé il y a 2-3 ans.
+  Ça aurait pu commencer il y a 2-3 ans.
 
-  Pendant mes insomnies, mes longues nuits sur Insta où je n'arrivais pas à dormir. Tout le monde dormait, sauf toi. Toi, tu restais. À me parler, à me faire rire, à me tenir compagnie quand je me sentais seule.
+  Pendant mes insomnies, mes longues nuits sur Insta où je n'arrivais pas à dormir.Où Tout le monde dormait, Toi, tu restais. À me parler, à me faire rire, à me tenir compagnie quand je me sentais seule.
 
   Et puis un jour, tout a réellement commencé. Le jour où je suis allée griller alloco chez toi 
 
@@ -295,6 +297,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
 <div class="polaroid rv"><img src="media/photo4.jpg" alt="Mon copilote"><small>Mon copilote</small></div>
 <p class="caption rv">Chaque souvenir avec toi garde une place spéciale dans mon cœur.</p>
 <div class="polaroid rv"><img src="media/photo5.jpg" alt="Dans tes bras"><small>My fav one ♡</small></div>
+<div class="polaroid rv"><img src="media/Photo6.jpeg" alt="Nos appels"><small>Nos appels sans fin ♡</small></div>
 <div class="rule"></div>
 <h2 class="video-title rv">NOS PETITES VIDÉOS</h2>
 <p class="caption rv">Des instants que je voudrais revivre encore et encore.</p>
@@ -302,6 +305,9 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
 <video class="vd" autoplay muted loop playsinline preload="metadata" src="media/video7.mp4"></video>
 <video class="vd" autoplay muted loop playsinline preload="metadata" src="media/video6.mp4"></video>
 <video class="vd" autoplay muted loop playsinline preload="metadata" src="media/video8.mp4"></video>
+<video class="vd" autoplay muted loop playsinline preload="metadata" src="media/video9.mp4"></video>
+<video class="vd" autoplay muted loop playsinline preload="metadata" src="media/video10.mp4"></video>
+<video class="vd" autoplay muted loop playsinline preload="metadata" src="media/video11.mp4"></video>
 </div>
 <div class="end rv">Joyeux premier anniversaire à deux.</div>
 <div class="heart">Je t'aime, Jagiya. ♡</div>
@@ -472,3 +478,4 @@ document.addEventListener("click",e=>{if(e.target.closest(".heart, .menu button,
 </script>
 </body>
 </html>
+
