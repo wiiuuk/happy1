@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#72131d">
+<title>Pour Jagiya — Our First Year</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--red:#72131d;--red-light:#a42b36;--cream:#f5eddf;--paper:#fffaf1;--ink:#302321;--gold:#c5a16b;--pink:#ffb3c6;--navy:#20283a;--mono:"DM Mono",monospace;--serif:"Cormorant Garamond",serif;--display:"Playfair Display",serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#a02b36 0%,transparent 55%),radial-gradient(ellipse at 50% 105%,#ff8fa83a 0%,transparent 55%),var(--red);background-attachment:fixed;color:var(--cream);font-family:var(--mono);text-align:center;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.09;z-index:10;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E")}
+button{font-family:inherit;cursor:pointer;transition:transform .25s,box-shadow .25s,background .25s}
+button:focus-visible,input:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+section{display:none;width:100%;max-width:620px;min-height:100vh;margin:auto;padding:max(45px,env(safe-area-inset-top)) 22px 100px;position:relative;z-index:2}
+section.on{display:block;animation:appear .7s ease both}
+@keyframes appear{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}
+.rv{opacity:0;transform:translateY(22px);transition:opacity 1s ease,transform 1s ease}
+.rv.in{opacity:1;transform:none}
+.eyebrow{font-size:10px;letter-spacing:4px;color:#e8c99e;text-transform:uppercase;line-height:1.8}
+h1,h2,h3,p{margin-top:0}
+h1{font-family:var(--display);font-weight:500;font-size:clamp(38px,9vw,65px);line-height:1.05;margin:14px 0;text-shadow:0 0 30px #ff8fa855}
+h2{font-weight:400;font-size:11px;letter-spacing:3px;line-height:1.8;text-transform:uppercase}
+.subtitle{font-family:var(--serif);font-style:italic;font-size:21px;color:#f0d8bc}
+.rule{width:65px;height:1px;background:var(--gold);margin:25px auto;box-shadow:0 0 12px var(--pink)}
+.football{width:66px;height:66px;margin:0 auto 20px;display:block;animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px) rotate(8deg)}}
+.cover{max-width:400px;margin:0 auto}
+.cover-frame{position:relative;padding:11px;background:var(--paper);width:min(250px,75%);margin:30px auto;box-shadow:0 15px 40px #28090d70,0 0 50px #ff9fb855;transform:rotate(-3deg);transition:transform .5s}
+.cover-frame:hover{transform:rotate(0) scale(1.03)}
+.cover-frame::before{content:"";position:absolute;inset:5px;border:1px solid #d7c3a5;pointer-events:none}
+.cover-frame img{width:100%;height:275px;object-fit:cover;display:block}
+.cover-date{color:var(--ink);font-family:var(--serif);font-size:21px;padding:9px 0 2px}
+.cover-title{font-family:var(--display);font-size:12px;letter-spacing:5px;margin:22px 0 6px}
+.cover-small{font-size:9px;letter-spacing:2px;color:#e9c5b0}
+.code-label{margin-top:35px;color:#f0d8bc;font-size:10px;letter-spacing:3px}
+.code{display:flex;justify-content:center;gap:12px;margin:18px 0 25px}
+.code i{width:34px;height:34px;border:1px solid #edcba8;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:14px;background:#ffffff10;backdrop-filter:blur(6px)}
+.pad{display:grid;grid-template-columns:repeat(3,65px);gap:11px;justify-content:center}
+.pad button{width:65px;height:65px;border-radius:50%;border:1px solid #d7b58f;background:#f6eddf;color:var(--ink);font-size:19px;box-shadow:0 4px 10px #310a1040}
+.pad button:hover,.menu button:hover,.back:hover,.ctl:hover,.ours:hover{transform:scale(1.08);box-shadow:0 0 22px #ffb3c6aa}
+.pad button:active{transform:scale(.92)}
+.pad button.special{background:#4d111a;color:#fff;border-color:#b98770;font-size:13px}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-8px)}50%{transform:translateX(8px)}75%{transform:translateX(-5px)}}
+.error{min-height:18px;font-size:10px;color:#ffd5bb;margin-top:12px;letter-spacing:1px}
+.music{position:fixed;right:16px;bottom:max(18px,env(safe-area-inset-bottom));z-index:20;border:1px solid #ffffff55;border-radius:30px;padding:11px 16px;color:var(--cream);background:#72131d99;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font-size:10px;letter-spacing:1px;box-shadow:0 5px 20px #0003}
+.music:hover{transform:scale(1.07);box-shadow:0 0 24px #ffb3c6cc}
+.music.playing{background:#a12b36cc;box-shadow:0 0 24px #ffb3c680}
+.music span{margin-right:7px}
+.music-note{font-size:9px;color:#e8c9aa;margin-top:12px}
+.topline{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:30px;color:#e6c9a4;font-size:9px;letter-spacing:3px}
+.topline::before,.topline::after{content:"";width:35px;height:1px;background:#c69b75}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:22px 0 6px}
+.cd div{background:#ffffff14;border:1px solid #ffffff3a;border-radius:18px;padding:14px 4px;backdrop-filter:blur(10px);box-shadow:0 0 24px #ffb3c630}
+.cd b{display:block;font-family:var(--display);font-size:clamp(24px,7vw,34px);font-weight:500}
+.cd small{font-size:8px;letter-spacing:2px;color:#e8c9aa}
+.cd-msg{font-family:var(--serif);font-style:italic;font-size:20px;color:#f0d8bc;margin-bottom:10px}
+.id{background:var(--cream);color:var(--ink);padding:16px;border-radius:3px;display:grid;grid-template-columns:115px 1fr;gap:14px;text-align:left;margin:25px auto;box-shadow:0 14px 35px #28090d60,0 0 45px #ffb3c640;position:relative;overflow:hidden}
+.id::after{content:"FIRST TEAM · 2025";position:absolute;bottom:12px;right:13px;color:#bba68b;font-size:8px;letter-spacing:2px}
+.id-photo{width:100%;height:150px;object-fit:cover;border:4px solid #fff;grid-row:span 2}
+.id h3{font-family:var(--display);font-size:20px;line-height:1.15;margin:5px 0 12px}
+.id p{font-size:10px;line-height:1.7;margin:5px 0}
+.id em{font-family:var(--serif);font-size:19px}
+.id-bottom{grid-column:1/-1;border-top:1px dashed #bba68b;padding-top:12px;padding-bottom:25px;font-size:9px;line-height:1.8}
+.stamp{display:inline-block;border:1px solid var(--red);color:var(--red);padding:5px 9px;font-size:8px;letter-spacing:2px;transform:rotate(-5deg);margin-top:5px}
+.instruction{font-size:10px;letter-spacing:2px;color:#edcdb1;margin:25px 0}
+.menu{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:25px 0 35px}
+.menu button{border:1px solid #ffffff40;border-radius:18px;background:#64121d99;backdrop-filter:blur(10px);color:var(--cream);min-height:118px;padding:15px 5px}
+.menu button:hover{background:#9a2833}
+.menu .symbol{font-size:28px;display:block;margin-bottom:12px}
+.menu strong{font-size:9px;letter-spacing:2px;font-weight:400}
+.menu small{display:block;color:#d9b89d;font-size:8px;margin-top:7px}
+.back{background:none;border:0;color:#f1d6b8;font-size:10px;letter-spacing:2px;padding:12px;border-bottom:1px solid #c99d7d}
+.letter{background:var(--paper);color:var(--ink);text-align:left;padding:clamp(22px,6vw,40px);box-shadow:0 15px 40px #29080d60,0 0 50px #ffb3c640;position:relative;line-height:1.8;transform:rotate(.5deg)}
+.letter::before{content:"";position:absolute;inset:9px;border:1px solid #e6d6c0;pointer-events:none}
+.letter-date{font-size:9px;letter-spacing:2px;color:#a48b74;margin-bottom:30px}
+.letter h3{font-family:var(--serif);font-size:32px;line-height:1.1;font-weight:600;margin-bottom:20px}
+.letter p{font-family:var(--serif);font-size:19px;line-height:1.55;margin-bottom:17px}
+.signature{font-style:italic;color:var(--red);font-size:26px!important}
+.letter .ps{font-family:var(--mono);font-size:10px;line-height:1.8;border-top:1px dashed #cbb69a;padding-top:15px;margin-top:20px}
+.section-heading{font-family:var(--display);font-size:35px;font-weight:500;margin:15px 0 8px}
+.section-desc{font-family:var(--serif);font-style:italic;color:#e8cbb0;font-size:19px;margin-bottom:30px}
+.tk{display:grid;grid-template-columns:65px 1fr 36px;background:var(--cream);color:var(--ink);margin:13px 0;min-height:100px;overflow:hidden;box-shadow:0 6px 18px #29080d40;position:relative;align-items:stretch;text-align:center;transition:transform .3s,box-shadow .3s}
+.tk:hover{transform:scale(1.03);box-shadow:0 0 26px #ffb3c6aa}
+.tk::before,.tk::after{content:"";position:absolute;left:55px;width:20px;height:20px;background:var(--red);border-radius:50%;z-index:2}
+.tk::before{top:-11px}.tk::after{bottom:-11px}
+.tk .a{background:var(--navy);display:grid;place-items:center;color:#fff;font-size:22px}
+.tk:nth-child(even) .a{background:#8c202b}
+.tk .content{padding:16px 9px;align-self:center}
+.tk b{display:block;font-family:var(--display);font-size:17px;letter-spacing:1px;font-weight:600}
+.tk span{display:block;font-size:8px;letter-spacing:1px;margin-top:9px;color:#927d69}
+.tk .barcode{border-left:1px dashed #b9a78f;margin:12px 0;display:grid;place-items:center;writing-mode:vertical-rl;font-size:8px;letter-spacing:2px;color:#796657}
+.polaroid{display:inline-block;background:#fff;color:var(--ink);padding:10px 10px 24px;width:min(235px,80%);margin:18px 10px;box-shadow:0 12px 30px #2c080d55,0 0 30px #ffb3c630;transform:rotate(-3deg);transition:transform .4s,box-shadow .4s}
+.polaroid:nth-of-type(even){transform:rotate(3deg)}
+.polaroid:hover{transform:rotate(0) scale(1.05);box-shadow:0 0 34px #ffb3c6aa}
+.polaroid img{width:100%;height:240px;object-fit:cover;display:block}
+.polaroid small{display:block;font-family:var(--serif);font-size:19px;margin-top:10px}
+.bub{background:var(--paper);color:var(--red);border:1px solid #c7a77d;border-radius:50%;padding:22px 15px;display:inline-block;max-width:220px;font-family:var(--serif);font-size:19px;font-weight:600;transform:rotate(5deg);margin:10px;box-shadow:0 0 28px #ffb3c655}
+.caption{font-family:var(--serif);font-size:20px;font-style:italic;color:#f0d6bd;line-height:1.5;max-width:350px;margin:25px auto}
+.video-title{margin:40px 0 20px;font-family:var(--display);font-size:27px;font-weight:500}
+.video-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:25px auto}
+.vd{width:100%;aspect-ratio:9/16;object-fit:cover;border:3px solid var(--cream);border-radius:14px;background:#000;box-shadow:0 8px 20px #24070a70,0 0 24px #ffb3c640;transition:transform .3s}
+.vd:hover{transform:scale(1.04)}
+.end{font-family:var(--display);font-size:30px;font-style:italic;line-height:1.3;margin:45px 0 20px}
+.heart{color:#e9c3a0;font-size:24px;margin-top:10px;cursor:pointer;display:inline-block;user-select:none}
+.tl{position:relative;text-align:left;margin:10px 0 30px;padding-left:34px}
+.tl::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:1px;background:linear-gradient(var(--pink),var(--gold));box-shadow:0 0 10px var(--pink)}
+.tl-i{position:relative;margin-bottom:26px;background:#ffffff12;border:1px solid #ffffff30;border-radius:20px;padding:16px 18px;backdrop-filter:blur(10px)}
+.tl-i::before{content:"♥";position:absolute;left:-33px;top:14px;color:var(--pink);font-size:14px;text-shadow:0 0 12px var(--pink)}
+.tl-i small{font-size:9px;letter-spacing:2px;color:#e8c9aa}
+.tl-i b{display:block;font-family:var(--display);font-size:22px;font-weight:500;margin:6px 0}
+.tl-i p{font-family:var(--serif);font-size:18px;line-height:1.5;margin:0;color:#f0d8bc}
+.rs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0 30px}
+.rs div{background:var(--paper);color:var(--ink);border-radius:20px;padding:20px 12px;font-family:var(--serif);font-size:19px;font-weight:600;line-height:1.3;box-shadow:0 8px 22px #29080d45;transition:transform .3s,box-shadow .3s}
+.rs div:hover{transform:scale(1.05);box-shadow:0 0 28px #ffb3c6bb}
+.rs span{display:block;color:var(--red-light);font-size:22px;margin-bottom:8px}
+.player{background:#ffffff1c;border:1px solid #ffffff55;border-radius:32px;padding:24px 20px;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 18px 50px #29080d60,0 0 60px #ffb3c670,inset 0 0 30px #ffffff12}
+.pc{width:min(190px,60%);aspect-ratio:1;border-radius:50%;margin:0 auto 18px;background:linear-gradient(135deg,#ff8fa8,#a42b36);display:grid;place-items:center;font-size:48px;overflow:hidden;border:4px solid #ffffff66;box-shadow:0 0 40px #ffb3c6a0;animation:spin 14s linear infinite;animation-play-state:paused}
+.pc.on2{animation-play-state:running}
+.pc img{width:100%;height:100%;object-fit:cover;display:block}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pt{font-family:var(--display);font-size:24px;margin:0 0 4px}
+.pa{font-family:var(--serif);font-style:italic;font-size:19px;color:#f0d8bc;margin:0}
+.pn{font-size:9px;letter-spacing:1px;color:#e8c9aa;margin:8px 0 18px;min-height:14px}
+.tm{display:flex;justify-content:space-between;font-size:9px;color:#e8c9aa;margin-top:4px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:5px;border-radius:5px;background:linear-gradient(90deg,var(--pink) var(--p,0%),#ffffff33 var(--p,0%));outline:none;cursor:pointer;margin:8px 0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 0 12px var(--pink)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:#fff;box-shadow:0 0 12px var(--pink)}
+.ctls{display:flex;justify-content:center;align-items:center;gap:16px;margin:14px 0}
+.ctl{width:48px;height:48px;border-radius:50%;border:1px solid #ffffff66;background:#ffffff22;color:#fff;font-size:17px;backdrop-filter:blur(8px)}
+.ctl.big{width:66px;height:66px;font-size:24px;background:#ff8fa8cc;box-shadow:0 0 28px #ffb3c6aa}
+.vol{display:flex;align-items:center;gap:10px;font-size:15px;max-width:240px;margin:6px auto 18px}
+.ours{border:1px solid #ffffff77;border-radius:30px;background:linear-gradient(135deg,#ff8fa8cc,#a42b36cc);color:#fff;padding:13px 24px;font-size:11px;letter-spacing:2px;box-shadow:0 0 26px #ffb3c680}
+.pl{margin-top:22px;text-align:left}
+.pl button{display:flex;align-items:center;gap:12px;width:100%;padding:10px;margin:8px 0;border-radius:18px;border:1px solid #ffffff2a;background:#ffffff10;color:var(--cream);text-align:left}
+.pl button:hover{background:#ffffff26;transform:scale(1.02)}
+.pl button.act{background:#ff8fa830;border-color:#ffb3c6aa;box-shadow:0 0 20px #ffb3c655}
+.th{width:48px;height:48px;border-radius:14px;flex:none;background:linear-gradient(135deg,#ff8fa8,#a42b36);display:grid;place-items:center;overflow:hidden}
+.th img{width:100%;height:100%;object-fit:cover}
+.pl b{display:block;font-family:var(--display);font-weight:500;font-size:16px}
+.pl small{font-family:var(--serif);font-size:15px;color:#e8cbb0}
+.fh{position:fixed;bottom:-50px;z-index:1;pointer-events:auto;cursor:pointer;animation:fh linear forwards;line-height:1}
+.fh i{display:block;font-style:normal;text-shadow:0 0 12px currentColor;animation:sway 5s ease-in-out infinite alternate}
+.fh.pop{animation-play-state:paused}
+.fh.pop i{animation:pop .5s ease-out forwards}
+@keyframes fh{to{transform:translate3d(var(--dx),-120vh,0)}}
+@keyframes sway{from{transform:translateX(-10px)}to{transform:translateX(10px)}}
+@keyframes pop{40%{transform:scale(1.9);opacity:1}to{transform:scale(2.6);opacity:0;filter:blur(3px)}}
+.sp{position:fixed;z-index:1;width:4px;height:4px;border-radius:50%;background:#fff;box-shadow:0 0 8px 2px #ffd6e2;pointer-events:none;animation:tw 3.5s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:.9;transform:scale(1.2)}}
+.burst{position:fixed;z-index:30;pointer-events:none;animation:bs .8s ease-out forwards}
+@keyframes bs{to{transform:translate(var(--x),var(--y)) scale(.4);opacity:0}}
+@media(max-width:400px){section{padding-left:15px;padding-right:15px}.id{grid-template-columns:95px 1fr;gap:10px;padding:12px}.id-photo{height:130px}.id h3{font-size:17px}.menu{gap:7px}.menu button{min-height:108px}.tk{grid-template-columns:52px 1fr 30px}.tk::before,.tk::after{left:43px}.tk b{font-size:14px}.letter p{font-size:18px}.video-gallery{gap:7px}.vd{border-width:2px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}.rv{opacity:1;transform:none}.fh,.sp{display:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs><symbol id="ball" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#f5eddf" stroke="#302321" stroke-width="3"/><path d="M50 34 65 45 59 63H41L35 45Z" fill="#302321"/><path d="M50 34 50 5M65 45 91 35M59 63 76 88M41 63 24 88M35 45 9 35" stroke="#302321" stroke-width="3" fill="none"/></symbol></defs></svg>
+
+<div id="fx" aria-hidden="true"></div>
+
+<button class="music" id="musicButton" aria-label="Lecture ou pause de la musique"><span>♫</span> MUSIQUE</button>
+
+<!-- 0 · ACCUEIL -->
+<section id="s0" class="on">
+<div class="cover">
+<div class="eyebrow">ÉDITION SPÉCIALE · DÉCEMBRE 2026</div>
+<svg class="football"><use href="#ball"/></svg>
+<h1>OUR<br><i>FIRST YEAR</i></h1>
+<div class="subtitle">Une histoire, deux cœurs.</div>
+<div class="cover-frame"><img src="media/photo1.jpg" alt="Notre souvenir"><div class="cover-date">19 · 12 · 25</div></div>
+<div class="cover-title">POUR JAGIYA</div>
+<div class="cover-small">Happy anniversary</div>
+</div>
+<div class="rule"></div>
+<div class="code-label">ENTRE LE CODE SECRET</div>
+<div class="code" id="dots"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="pad" id="pad"></div>
+<div class="error" id="error"></div>
+<div class="music-note">Une petite chanson t'attend aussi. ♡</div>
+</section>
+
+<!-- 1 · CLUB / HERO -->
+<section id="s1">
+<div class="topline">CARTE DE MEMBRE · N° 001</div>
+<div class="eyebrow rv">BIENVENUE DANS NOTRE CLUB</div>
+<h1 class="rv" style="font-size:clamp(36px,10vw,52px)">Joyeux Anniversaire<br><i>jagi</i></h1>
+<div class="subtitle rv">Mon très cher opps bien aimé</div>
+
+<div class="rv" id="cdBox" style="margin-top:22px">
+<div class="eyebrow" id="cdLabel">ENCORE UN PEU DE PATIENCE</div>
+<div class="cd" id="cd">
+<div><b id="cdD">0</b><small>JOURS</small></div><div><b id="cdH">0</b><small>HEURES</small></div><div><b id="cdM">0</b><small>MIN</small></div><div><b id="cdS">0</b><small>SEC</small></div>
+</div>
+<div class="cd-msg" id="cdMsg"></div>
+</div>
+
+<div class="id rv">
+<img class="id-photo" src="media/photo2.jpg" alt="Jagiya">
+<div><h3>JAGIYA,<br>MILIEU DÉFENSIF</h3><p>Délivrée à : <b>Jagiya</b></p><p>Lieu : Abidjan ↔ loin mais ensemble</p><div class="stamp">MEMBRE VIP</div></div>
+<div><p>Signature :</p><em>Choupipi</em></div>
+<div class="id-bottom">EN T'INSCRIVANT À CE CLUB, TU ACCEPTES : CÂLINS ILLIMITÉS, BISOUS À VOLONTÉ, APPELS SANS FIN, ET UN AMOUR QUI N'EXPIRE JAMAIS. AUCUNE ANNULATION POSSIBLE.</div>
+</div>
+
+<div class="instruction rv">CHOISIS TON PETIT CADEAU ♡</div>
+<div class="menu rv">
+<button data-go="2"><span class="symbol">✉</span><strong>LETTRE</strong><small>Quelques mots</small></button>
+<button data-go="5"><span class="symbol">✦</span><strong>HISTOIRE</strong><small>Notre chemin</small></button>
+<button data-go="4"><span class="symbol">♡</span><strong>SOUVENIRS</strong><small>Nous deux</small></button>
+<button data-go="6"><span class="symbol">♥</span><strong>RAISONS</strong><small>De t'aimer</small></button>
+<button data-go="7"><span class="symbol">♫</span><strong>MUSIQUE</strong><small>Nos chansons</small></button>
+<button data-go="3"><span class="symbol">🎟</span><strong>CADEAU</strong><small>À réclamer</small></button>
+</div>
+<button class="back" data-go="0">↶ RETOUR AU DÉBUT</button>
+</section>
+
+<!-- 2 · LETTRE -->
+<section id="s2">
+<div class="topline">CHAPITRE 01 · LA LETTRE</div>
+<div class="eyebrow">À LIRE AVEC LE CŒUR</div>
+<h2>Quelques mots pour toi</h2>
+<div class="rule"></div>
+<div class="letter rv">
+  <div class="letter-date">19 DÉCEMBRE 2026 · POUR JAGIYA</div>
+
+  <h3>Mon très cher opps chewri,</h3>
+
+  <p>Ça fait déjà un an (le temps file deh ). Demain, on va t'appeler pépé (bref, je m'égare).
+
+  Un an que tu es officiellement mon copain, mais en vrai, je pense que dans mon cœur, notre histoire a commencé bien avant.
+
+  Ça a commencé il y a 2-3 ans.
+
+  Pendant mes insomnies, mes longues nuits sur Insta où je n'arrivais pas à dormir. Tout le monde dormait, sauf toi. Toi, tu restais. À me parler, à me faire rire, à me tenir compagnie quand je me sentais seule.
+
+  Et puis un jour, tout a réellement commencé. Le jour où je suis allée griller alloco chez toi 
+
+  Qui aurait cru qu'une promesse d'alloco allait me permettre de vivre l'une des meilleures années de ma vie ? Moi qui venais juste manger, je suis repartie avec le meilleur copain du monde.
+
+  Et aujourd'hui, un an après, on a tenu malgré la distance. Malgré les kilomètres, malgré les jours où on se manquait. On a tenu. Et je suis tellement fière de nous.
+
+  Actuellement, dans ma vie, tout change beaucoup et trop vite. Parfois j'ai peur, parfois je suis perdue. Mais il y a une chose qui ne bouge pas, qui ne bougera jamais : c'est mon attachement à cette histoire qu'on construit tous les deux et surtout à toi.
+
+  Parce que tu n'es pas juste mon copain. Tu es devenu ma famille et ma maison, même de loin.
+
+ Tout ce que je fais aujourd'hui (même si c'est dur à vivre), je le fais en pensant à nous. Pour que demain tu sois fier de dire « elle, c'est ma femme » avec ton sourire victorieux 😂, que tu sois sûr d'avoir eu raison de traverser toute cette distance avec moi.
+
+  Parce que je ne veux pas que la distance nous empêche de vivre notre amour. Je veux qu'on le vive, vraiment. Même de loin, même avec les appels, les « bonne nuit » à 1h du matin.
+
+  Je veux que plus tard, il y ait un nous pour de vrai.
+
+ Je t'aime énormément.
+
+ Et aussi, merci d'être resté avec moi ces nuits-là sur Insta. Merci pour ta compréhension et tout ton soutien.
+
+ Juste merci d'être toi.
+
+  <p><b>Joyeux premier anniversaire à deux, Jagi. J'ai hâte qu'on se retrouve.</b></p>
+
+  <p>Je t'aime.</p>
+
+  <p class="signature">Biissouu ♡</p>
+</div>
+
+
+</div>
+<div class="heart">♡</div>
+<p><button class="back" data-go="1">← RETOUR AU CLUB</button></p>
+</section>
+
+<!-- 3 · COUPONS -->
+<section id="s3">
+<div class="topline">CHAPITRE 02 · LES CADEAUX</div>
+<div class="eyebrow">BONS POUR MON JAGIYA</div>
+<h1 class="section-heading">Tes petits<br><i>privilèges</i></h1>
+<div class="section-desc">Valables pour toujours. Sans date d'expiration.</div>
+<div id="tix"></div>
+<div class="caption rv"> ♡</div>
+<p><button class="back" data-go="1">← RETOUR AU CLUB</button></p>
+</section>
+
+<!-- 4 · SOUVENIRS / GALERIE -->
+<section id="s4">
+<div class="topline">CHAPITRE 03 · NOS SOUVENIRS</div>
+<div class="eyebrow">UN PETIT ALBUM DE NOUS</div>
+<h1 class="section-heading">You & <i>me</i></h1>
+<div class="section-desc">Des petits morceaux de notre histoire.</div>
+<div class="polaroid rv"><img src="media/photo3.jpg" alt="Nos escapades"><small>Nos escapades ♡</small></div>
+<div class="bub rv">MISS YOU ALCOOLIQUE ANONYME</div>
+<div class="polaroid rv"><img src="media/photo4.jpg" alt="Mon copilote"><small>Mon copilote</small></div>
+<p class="caption rv">Chaque souvenir avec toi garde une place spéciale dans mon cœur.</p>
+<div class="polaroid rv"><img src="media/photo5.jpg" alt="Dans tes bras"><small>My fav one ♡</small></div>
+<div class="rule"></div>
+<h2 class="video-title rv">NOS PETITES VIDÉOS</h2>
+<p class="caption rv">Des instants que je voudrais revivre encore et encore.</p>
+<div class="video-gallery rv">
+<video class="vd" autoplay muted loop playsinline preload="metadata" src="media/video7.mp4"></video>
+<video class="vd" autoplay muted loop playsinline preload="metadata" src="media/video6.mp4"></video>
+<video class="vd" autoplay muted loop playsinline preload="metadata" src="media/video8.mp4"></video>
+</div>
+<div class="end rv">Joyeux premier anniversaire à deux.</div>
+<div class="heart">Je t'aime, Jagiya. ♡</div>
+<p style="margin-top:35px"><button class="back" data-go="1">← RETOUR AU CLUB</button></p>
+</section>
+
+<!-- 5 · HISTOIRE / TIMELINE -->
+<section id="s5">
+<div class="topline">CHAPITRE 04 · NOTRE HISTOIRE</div>
+<div class="eyebrow">DE NOUS DEUX</div>
+<h1 class="section-heading">Notre<br><i>chemin</i></h1>
+<div class="section-desc">Les moments qui ont fait de nous un « nous ».</div>
+<div class="tl">
+<div class="tl-i rv"><small>LE DÉBUT</small><b>Mon insomnie et les longues nuits sur insta</b><p>Mon insomnie nous a rapprochés avant même qu'on soit ensemble.</p></div>
+<div class="tl-i rv"><small>19 DÉCEMBRE 2025</small><b>Le début de nous</b><p>Un jour d’anniversaire que deux mémoires de poisson ont calculé .</p></div>
+<div class="tl-i rv"><small>TOUTE L'ANNÉE</small><b>La distance</b><p>Des appels, des messages, des « tu me manques » Et un amour toujours fort (même si tu es un sapaque).</p></div>
+<div class="tl-i rv"><small>19 DÉCEMBRE 2026</small><b>Un an</b><p>Un premier anniversaire, et tellement d'autres à venir.</p></div>
+</div>
+<p><button class="back" data-go="1">← RETOUR AU CLUB</button></p>
+</section>
+
+<!-- 6 · RAISONS -->
+<section id="s6">
+<div class="topline">CHAPITRE 05 · RAISONS</div>
+<div class="eyebrow">POURQUOI JE T'AIME</div>
+<h1 class="section-heading">Mes raisons<br><i>de t'aimer</i></h1>
+<div class="section-desc">Il y en a mille, voici quelques-unes.</div>
+<div class="rs">
+<div class="rv"><span>♥</span>Ta patience, même quand la distance pèse</div>
+<div class="rv"><span>♥</span>Ton sourire qui illumine mes journées</div>
+<div class="rv"><span>♥</span>Tu me fais rire comme personne</div>
+<div class="rv"><span>♥</span>Tu crois en moi, même quand j'en doute</div>
+<div class="rv"><span>♥</span>Tu es déjà ma famille</div>
+</div>
+<p><button class="back" data-go="1">← RETOUR AU CLUB</button></p>
+</section>
+
+<!-- 7 · MUSIQUE -->
+<section id="s7">
+<div class="topline">CHAPITRE 06 · NOTRE MUSIQUE</div>
+<div class="eyebrow">POUR TES OREILLES</div>
+<h1 class="section-heading">Nos<br><i>chansons</i></h1>
+<div class="section-desc">Celles qui nous ressemblent.</div>
+<div class="player rv">
+<div class="pc" id="pCover"><img id="pImg" alt="" onerror="this.style.display='none'"><span id="pFb">♡</span></div>
+<p class="pt" id="pTitle">—</p>
+<p class="pa" id="pArtist">—</p>
+<div class="pn" id="pNote"></div>
+<input type="range" id="seek" min="0" max="1000" value="0" aria-label="Progression">
+<div class="tm"><span id="tCur">0:00</span><span id="tDur">0:00</span></div>
+<div class="ctls">
+<button class="ctl" id="prev" aria-label="Précédent">⏮</button>
+<button class="ctl big" id="play" aria-label="Lecture">▶</button>
+<button class="ctl" id="next" aria-label="Suivant">⏭</button>
+</div>
+<div class="vol"><span></span><input type="range" id="vol" min="0" max="100" value="80" aria-label="Volume"></div>
+<button class="ours" id="ours">♡ NOTRE CHANSON</button>
+<div class="pl" id="pl"></div>
+</div>
+<p style="margin-top:25px"><button class="back" data-go="1">← RETOUR AU CLUB</button></p>
+</section>
+
+<script>
+/* ===== À MODIFIER : tes chansons (fichiers dans le dossier AUDIO, pochettes dans media) ===== */
+const TRACKS=[
+{title:"Thinking Out Loud",artist:"Ed Sheeran",src:"AUDIO/EDSHEERAN.mpeg",cover:"media/cover1.jpg",note:"Une chanson qui me fait penser à nous"},
+{title:"One Piece",artist:"Tayc et dadju",src:"AUDIO/ONEPICE.mpeg",cover:"media/cover2.jpg",note:"Une chanson à nous"},
+{title:"Can't Help Falling in Love",artist:"Elvis Presley",src:"AUDIO/CANTHELP.mpeg",cover:"media/cover3.jpg",note:"Une chanson qui me rappelle toi"}
+];
+const OUR_SONG=1; /* numéro de « Notre chanson » (0 = première) */
+const ANNIV_DAY=19, ANNIV_MONTH=11; /* 19 décembre */
+/* ======================================================================================== */
+
+const CODE="191225";let entered="";
+const $=id=>document.getElementById(id);
+const secs=document.querySelectorAll("section");
+const dots=document.querySelectorAll("#dots i");
+
+/* Navigation */
+function go(n){secs.forEach((s,i)=>s.classList.toggle("on",i===n));window.scrollTo({top:0,behavior:"smooth"});observe()}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)go(Number(b.dataset.go))});
+
+/* Apparition douce au scroll */
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.12});
+function observe(){document.querySelectorAll("section.on .rv:not(.in)").forEach(el=>io.observe(el))}
+observe();
+
+/* Code secret */
+["1","2","3","4","5","6","7","8","9","⌫","0","OK"].forEach(k=>{const b=document.createElement("button");b.textContent=k;if(k==="⌫"||k==="OK")b.classList.add("special");b.addEventListener("click",()=>press(k));$("pad").appendChild(b)});
+function draw(){dots.forEach((d,i)=>d.textContent=entered[i]?"●":"")}
+function press(k){
+if(k==="⌫")entered=entered.slice(0,-1);else if(k!=="OK"&&entered.length<6)entered+=k;
+draw();
+if(entered.length===6){
+if(entered===CODE){entered="";draw();$("error").textContent="";go(1)}
+else{$("error").textContent="OUPS... CE N'EST PAS LE BON CODE ♡";const c=$("dots");c.classList.add("shake");setTimeout(()=>{c.classList.remove("shake");entered="";draw();$("error").textContent=""},450)}
+}}
+
+/* Coupons */
+const coupons=[["Bisous gratuits","♡"],["Câlin","♥"],["Soirée film en appel","♫"],["Appel jusqu'au dodo","☎"],["Tu gagnes cette dispute","★"],["Dîner à deux","✦"],["Petit-déj au lit","☕"],["Gros câlin","♡"]];
+$("tix").innerHTML=coupons.map(([n,s])=>`<div class="tk rv"><div class="a">${s}</div><div class="content"><b>${n.toUpperCase()}</b><span>UTILISATIONS : ILLIMITÉES · EXPIRE : JAMAIS</span></div><div class="barcode">JE T'AIME</div></div>`).join("");
+
+/* Compte à rebours */
+function tick(){
+const now=new Date();let t=new Date(now.getFullYear(),ANNIV_MONTH,ANNIV_DAY);
+const day=86400000;
+if(now-t>=day){t=new Date(now.getFullYear()+1,ANNIV_MONTH,ANNIV_DAY)}
+const d=t-now;
+if(d<=0){$("cd").style.display="none";$("cdLabel").textContent="C'EST AUJOURD'HUI";$("cdMsg").textContent="Notre premier anniversaire, mon amour. ♡";return}
+$("cdLabel").textContent="AVANT NOTRE ANNIVERSAIRE";$("cdMsg").textContent="";
+$("cdD").textContent=Math.floor(d/day);$("cdH").textContent=Math.floor(d%day/3600000);$("cdM").textContent=Math.floor(d%3600000/60000);$("cdS").textContent=Math.floor(d%60000/1000);
+}
+tick();setInterval(tick,1000);
+
+/* Lecteur de musique */
+const audio=new Audio();audio.preload="none";audio.volume=.8;
+let cur=0;
+const fmt=s=>isFinite(s)?Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0"):"0:00";
+const fill=el=>el.style.setProperty("--p",(el.value-el.min)/(el.max-el.min)*100+"%");
+$("pl").innerHTML=TRACKS.map((t,i)=>`<button data-t="${i}"><div class="th"><img src="${t.cover}" alt="" onerror="this.style.display='none'"></div><div><b>${t.title}</b><small>${t.artist}</small></div></button>`).join("");
+function load(i,andPlay){
+cur=(i+TRACKS.length)%TRACKS.length;const t=TRACKS[cur];
+audio.src=t.src;$("pTitle").textContent=t.title;$("pArtist").textContent=t.artist;$("pNote").textContent=t.note;
+const img=$("pImg");img.style.display="";img.src=t.cover;
+document.querySelectorAll("#pl button").forEach((b,j)=>b.classList.toggle("act",j===cur));
+if(andPlay)audio.play().catch(()=>{});
+}
+function toggle(){if(!audio.src)load(0,true);else audio.paused?audio.play().catch(()=>{}):audio.pause()}
+function ui(){
+const p=!audio.paused;
+$("play").textContent=p?"⏸":"▶";$("pCover").classList.toggle("on2",p);
+const m=$("musicButton");m.classList.toggle("playing",p);m.innerHTML=p?"<span>♫</span> EN LECTURE":"<span>♫</span> MUSIQUE";
+}
+["play","pause"].forEach(e=>audio.addEventListener(e,ui));
+audio.addEventListener("ended",()=>load(cur+1,true));
+audio.addEventListener("loadedmetadata",()=>$("tDur").textContent=fmt(audio.duration));
+audio.addEventListener("timeupdate",()=>{const s=$("seek");if(audio.duration)s.value=audio.currentTime/audio.duration*1000;fill(s);$("tCur").textContent=fmt(audio.currentTime)});
+$("seek").addEventListener("input",e=>{if(audio.duration)audio.currentTime=e.target.value/1000*audio.duration;fill(e.target)});
+$("vol").addEventListener("input",e=>{audio.volume=e.target.value/100;fill(e.target)});
+$("play").onclick=toggle;$("musicButton").onclick=toggle;
+$("next").onclick=()=>load(cur+1,true);$("prev").onclick=()=>load(cur-1,true);
+$("ours").onclick=()=>load(OUR_SONG,true);
+$("pl").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(b)load(Number(b.dataset.t),true)});
+load(0,false);fill($("vol"));
+
+/* Cœurs flottants + paillettes */
+const fx=$("fx"),cols=["#ffb3c6","#ff6b8b","#e63956","#ffffff","#ffd1dc"];
+const r=(a,b)=>a+Math.random()*(b-a);
+function heart(init){
+const h=document.createElement("span");h.className="fh";h.innerHTML="<i>♥</i>";
+const s=r(10,30);
+h.style.cssText=`left:${r(0,100)}%;font-size:${s}px;color:${cols[Math.floor(r(0,cols.length))]};opacity:${r(.18,.6)};--dx:${r(-60,60)}px;animation-duration:${r(16,34)}s;animation-delay:${init?-r(0,28):0}s`;
+h.addEventListener("animationend",e=>{if(e.target===h){h.remove();heart(false)}});
+h.addEventListener("click",()=>{if(h.classList.contains("pop"))return;h.classList.add("pop");setTimeout(()=>{h.remove();heart(false)},500)});
+fx.appendChild(h);
+}
+const N=window.innerWidth<600?12:20;
+for(let i=0;i<N;i++)heart(true);
+for(let i=0;i<14;i++){const p=document.createElement("span");p.className="sp";p.style.cssText=`left:${r(0,100)}%;top:${r(0,100)}%;animation-delay:${r(0,4)}s;animation-duration:${r(2.5,5)}s`;fx.appendChild(p)}
+
+/* Petit éclat de cœurs sur les ♡ et les boutons */
+function burst(x,y){
+for(let i=0;i<6;i++){const b=document.createElement("span");b.className="burst";b.textContent="♥";
+b.style.cssText=`left:${x}px;top:${y}px;color:${cols[i%4]};font-size:${r(10,18)}px;--x:${r(-45,45)}px;--y:${r(-70,-20)}px`;
+document.body.appendChild(b);setTimeout(()=>b.remove(),800)}
+}
+document.addEventListener("click",e=>{if(e.target.closest(".heart, .menu button, .ours"))burst(e.clientX,e.clientY)});
+</script>
+</body>
+</html>
